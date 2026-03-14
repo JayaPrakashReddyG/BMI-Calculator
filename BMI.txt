@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+      width: 380px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #333;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 8px 5px;
+    }
+
+    button:hover {
+      background: #555;
+    }
+
+    #result, #suggestion, #idealWeight, #botMessage {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #333;
+      text-align: left;
+    }
+
+    .chart {
+      margin-top: 20px;
+      text-align: left;
+      background: #fafafa;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .chart h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .chart p {
+      margin: 8px 0;
+    }
+
+    .bot-box {
+      margin-top: 20px;
+      background: #eef6ff;
+      border-left: 5px solid #2196f3;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .bot-box h3 {
+      margin: 0 0 10px 0;
+      color: #0d47a1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 title="Body Mass Index Calculator">BMI Calculator</h1>
+
+    <input type="number" id="height" placeholder="Enter height in cm">
+    <input type="number" id="weight" placeholder="Enter weight in kg">
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+    <button onclick="resetBMI()">Reset</button>
+
+    <div id="result"></div>
+    <div id="suggestion"></div>
+    <div id="idealWeight"></div>
+
+    <div class="chart">
+      <h3>BMI Category Chart</h3>
+      <p><b>Below 18.5</b> - Underweight</p>
+      <p><b>18.5 to 24.9</b> - Normal weight</p>
+      <p><b>25 to 29.9</b> - Overweight</p>
+      <p><b>30 and above</b> - Obese</p>
+    </div>
+
+    <div class="bot-box">
+      <h3>AI Bot Suggestion</h3>
+      <div id="botMessage">Enter your height and weight, then click Calculate BMI.</div>
+    </div>
+  </div>
+
+  <script>
+    function calculateBMI() {
+      let height = parseFloat(document.getElementById("height").value);
+      let weight = parseFloat(document.getElementById("weight").value);
+
+      let result = document.getElementById("result");
+      let suggestion = document.getElementById("suggestion");
+      let idealWeight = document.getElementById("idealWeight");
+      let botMessage = document.getElementById("botMessage");
+
+      if (height <= 0 || weight <= 0 || isNaN(height) || isNaN(weight)) {
+        result.innerHTML = "Please enter valid height and weight.";
+        suggestion.innerHTML = "";
+        idealWeight.innerHTML = "";
+        botMessage.innerHTML = "I could not calculate BMI. Please enter proper values.";
+        return;
+      }
+
+      let heightInMeters = height / 100;
+      let bmi = weight / (heightInMeters * heightInMeters);
+      bmi = bmi.toFixed(2);
+
+      result.innerHTML = "<b>Your BMI is:</b> " + bmi;
+
+      let minIdeal = 18.5 * heightInMeters * heightInMeters;
+      let maxIdeal = 24.9 * heightInMeters * heightInMeters;
+
+      idealWeight.innerHTML =
+        "<b>Ideal Weight Range:</b> " +
+        minIdeal.toFixed(1) + " kg to " + maxIdeal.toFixed(1) + " kg";
+
+      if (bmi < 18.5) {
+        suggestion.innerHTML = "<b>Category:</b> Underweight<br>You are underweight. Eat nutritious food and maintain a healthy diet.";
+        botMessage.innerHTML = "AI Bot: Your BMI shows that you are underweight. Try eating healthy meals with enough protein, fruits, vegetables, and regular meals. Light strength exercises may also help.";
+      }
+      else if (bmi >= 18.5 && bmi < 24.9) {
+        suggestion.innerHTML = "<b>Category:</b> Normal weight<br>You have a normal weight. Keep following a balanced diet and regular exercise.";
+        botMessage.innerHTML = "AI Bot: Great! Your BMI is in the normal range. Keep maintaining a healthy lifestyle with balanced food, water, sleep, and regular exercise.";
+      }
+      else if (bmi >= 25 && bmi < 29.9) {
+        suggestion.innerHTML = "<b>Category:</b> Overweight<br>You are overweight. Try regular exercise and avoid junk food.";
+        botMessage.innerHTML = "AI Bot: Your BMI is in the overweight range. Try daily walking, simple workouts, eating less oily food, and reducing sugar and junk food.";
+      }
+      else {
+        suggestion.innerHTML = "<b>Category:</b> Obese<br>You are obese. Consult a doctor or fitness expert for proper health guidance.";
+        botMessage.innerHTML = "AI Bot: Your BMI is in the obese range. It may help to follow a guided diet plan, regular exercise routine, and consult a doctor or fitness expert for proper advice.";
+      }
+    }
+
+    function resetBMI() {
+      document.getElementById("height").value = "";
+      document.getElementById("weight").value = "";
+      document.getElementById("result").innerHTML = "";
+      document.getElementById("suggestion").innerHTML = "";
+      document.getElementById("idealWeight").innerHTML = "";
+      document.getElementById("botMessage").innerHTML = "Enter your height and weight, then click Calculate BMI.";
+    }
+  </script>
+
+</body>
+</html>
